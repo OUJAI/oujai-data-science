@@ -1,0 +1,63 @@
+{
+  "is_synthetic_evaluation": true,
+  "disclaimer": "Synthetic-data evaluation only. Metrics verify pipeline integrity and must not be presented as proof of clinical accuracy in real hospitals.",
+  "departments": {
+    "ER": {
+      "department": "ER",
+      "capacity": 10,
+      "test_samples_hours": 191,
+      "primary_model": "Ridge_Lag24_48_168_Cyclical",
+      "baseline_model": "SeasonalNaive_168h",
+      "metrics": {
+        "primary": {
+          "mae": 0.509,
+          "rmse": 0.654,
+          "mape_pct": 7.67
+        },
+        "baseline": {
+          "mae": 0.503,
+          "rmse": 0.786,
+          "mape_pct": 7.57
+        }
+      }
+    },
+    "ICU": {
+      "department": "ICU",
+      "capacity": 8,
+      "test_samples_hours": 191,
+      "primary_model": "Ridge_Lag24_48_168_Cyclical",
+      "baseline_model": "SeasonalNaive_168h",
+      "metrics": {
+        "primary": {
+          "mae": 0.472,
+          "rmse": 0.596,
+          "mape_pct": 8.11
+        },
+        "baseline": {
+          "mae": 0.476,
+          "rmse": 0.705,
+          "mape_pct": 8.14
+        }
+      }
+    },
+    "GW": {
+      "department": "GW",
+      "capacity": 12,
+      "test_samples_hours": 191,
+      "primary_model": "Ridge_Lag24_48_168_Cyclical",
+      "baseline_model": "SeasonalNaive_168h",
+      "metrics": {
+        "primary": {
+          "mae": 0.683,
+          "rmse": 0.825,
+          "mape_pct": 8.21
+        },
+        "baseline": {
+          "mae": 0.759,
+          "rmse": 1.031,
+          "mape_pct": 9.15
+        }
+      }
+    }
+  }
+}
