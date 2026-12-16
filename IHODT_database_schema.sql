@@ -21,7 +21,7 @@ CREATE TABLE bed (
   room_id INTEGER NOT NULL REFERENCES room(room_id),
   bed_number VARCHAR(20) NOT NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'Available'
-    CHECK (status IN ('Available','Reserved','Occupied','Unavailable')),
+    CHECK (status IN ('Available','Reserved','Occupied','Unavailable','CLEANING','MAINTENANCE')),
   UNIQUE (room_id, bed_number)
 );
 
@@ -78,7 +78,7 @@ CREATE TABLE bed_status_history (
   bed_id INTEGER NOT NULL REFERENCES bed(bed_id),
   old_status VARCHAR(20),
   new_status VARCHAR(20) NOT NULL
-    CHECK (new_status IN ('Available','Reserved','Occupied','Unavailable')),
+    CHECK (new_status IN ('Available','Reserved','Occupied','Unavailable','CLEANING','MAINTENANCE')),
   changed_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
